@@ -78,13 +78,18 @@ Unter Windows ist der Ordner `AppData` normalerweise versteckt. Kopiere einfach 
 
 ## Was getestet ist
 
-- **Windows 10/11:** im täglichen Betrieb.
-- **Mac mit Apple-Chip:** ausprobiert, läuft.
-- **Linux AMD64:** .deb und .tar.gz ausprobiert, laufen. **.rpm: ungetestet.**
-- **Linux ARM64:** .deb unter Ubuntu in einer virtuellen Maschine auf dem Mac ausprobiert, läuft. **Auf dem Raspberry Pi: ungetestet.**
-- **Mac mit Intel: ungetestet.**
-- **Windows 7 und 8.1: ungetestet** auf einem echten Gerät, das Programm lief nur in einer Nachbildung.
-- **Linux ARM32** sowie .rpm und .tar.gz für ARM64: **ungetestet.**
+Auf echten Rechnern ausprobiert, läuft:
+
+- **Windows 10/11**
+- **Mac mit Apple-Chip**
+- **Ubuntu auf ARM** mit der ARM64.deb, in einer virtuellen Maschine auf dem Mac
+
+Ungetestet, also gebaut, aber noch von niemandem auf einem echten Rechner ausprobiert:
+
+- **Linux AMD64** (alle Pakete)
+- **Raspberry Pi** (64 und 32 Bit) und die übrigen ARM-Pakete
+- **Mac mit Intel**
+- **Windows 7 und 8.1**
 
 Läuft es bei dir, oder läuft es nicht? Eine kurze Meldung unter [Issues](../../issues) hilft allen weiter.
 
