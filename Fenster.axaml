@@ -1,0 +1,120 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:b="using:AprsBake" x:Class="AprsBake.Fenster"
+        Title="APRS-Bake" Width="1180" Height="800" MinWidth="820" MinHeight="520" WindowStartupLocation="CenterScreen" Icon="avares://APRS-Bake/bake.ico">
+  <Panel>
+    <b:Karte x:Name="KarteBild"/>
+
+    <Border Classes="kasten" HorizontalAlignment="Left" Width="404" Margin="14">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="14,13,14,11">
+          <Border Width="44" Height="44" CornerRadius="13" Background="{DynamicResource Verlauf}">
+            <Viewbox Width="28" Height="28"><Canvas Width="24" Height="24">
+              <Path Stroke="White" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" Data="M12,11 L7.5,21 M12,11 L16.5,21 M9.3,17 H14.7 M16,4 A5.6,5.6 0 0 1 16,12 M8,4 A5.6,5.6 0 0 0 8,12 M19,1.6 A9.4,9.4 0 0 1 19,14.4 M5,1.6 A9.4,9.4 0 0 0 5,14.4"/>
+              <Ellipse Canvas.Left="10" Canvas.Top="6" Width="4" Height="4" Fill="White"/>
+            </Canvas></Viewbox>
+          </Border>
+          <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="7"><TextBlock Text="APRS-Bake" FontSize="18" FontWeight="Bold"/><TextBlock x:Name="Von" Classes="leise" VerticalAlignment="Bottom" Margin="0,0,0,2" FontSize="11"/></StackPanel>
+            <Grid ColumnDefinitions="Auto,*">
+              <Ellipse x:Name="Punkt" Width="8" Height="8" Margin="0,1,7,0" VerticalAlignment="Center"/>
+              <TextBlock x:Name="LageText" Grid.Column="1" FontSize="12.5" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+            </Grid>
+          </StackPanel>
+          <Button x:Name="ProtokollKnopf" Grid.Column="2" Classes="rund" Margin="0,0,8,0" ToolTip.Tip="Protokoll: was wann gesendet wurde"><Viewbox Width="19"><Path Classes="zeichen" Data="M4,6 H20 M4,12 H20 M4,18 H14"/></Viewbox></Button>
+          <Button x:Name="Farbknopf" Grid.Column="3" Classes="rund"><Viewbox Width="19"><Path x:Name="Farbzeichen" Classes="zeichen"/></Viewbox></Button>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" Padding="14,0,16,4">
+          <StackPanel Spacing="15">
+            <StackPanel Spacing="7">
+              <TextBlock Classes="titel" Text="Deine Station"/>
+              <Grid ColumnDefinitions="140,8,*">
+                <TextBox x:Name="Ruf" MaxLength="9" PlaceholderText="Rufzeichen" FontWeight="Bold" ToolTip.Tip="Dein eigenes Rufzeichen, wenn du magst mit Zusatz, zum Beispiel DL1ABC-7"/>
+                <ComboBox x:Name="Symbol" Grid.Column="2" MaxDropDownHeight="420">
+                  <ComboBox.ItemTemplate><DataTemplate x:DataType="x:Object">
+                    <StackPanel Orientation="Horizontal" Spacing="9">
+                      <Border Background="White" CornerRadius="6" Padding="2"><b:SymbolBild Symbol="{Binding}" Width="22" Height="22"/></Border>
+                      <TextBlock Text="{Binding}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                  </DataTemplate></ComboBox.ItemTemplate>
+                </ComboBox>
+              </Grid>
+            </StackPanel>
+
+            <StackPanel Spacing="7">
+              <Grid ColumnDefinitions="*,Auto"><TextBlock Classes="titel" Text="QRV"/><TextBlock Grid.Column="1" Classes="leise" Text="was leer bleibt, wird nicht gesendet" VerticalAlignment="Center"/></Grid>
+              <Grid ColumnDefinitions="*,7,72,7,66,7,96" RowDefinitions="Auto,Auto,7,Auto">
+                <TextBlock Classes="leise" Text="Frequenz"/><TextBlock Grid.Column="2" Classes="leise" Text="Ablage"/><TextBlock Grid.Column="4" Classes="leise" Text="Ton"/><TextBlock Grid.Column="6" Classes="leise" Text="Art"/>
+                <TextBox x:Name="Frequenz" Grid.Row="1" PlaceholderText="145.500"/>
+                <TextBox x:Name="Ablage" Grid.Row="1" Grid.Column="2" ToolTip.Tip="-7.60 steht gut lesbar hinter der Frequenz.&#10;-760 ist die Schreibweise, die manche Funkgeräte übernehmen. Dann entfällt das QRV davor."/>
+                <TextBox x:Name="Ton" Grid.Row="1" Grid.Column="4" ToolTip.Tip="CTCSS, zum Beispiel 71.9, oder 1750 für den Tonruf"/>
+                <ComboBox x:Name="Art" Grid.Row="1" Grid.Column="6"/>
+                <TextBox x:Name="Frequenz2" Grid.Row="3" PlaceholderText="zweite"/>
+                <TextBox x:Name="Ablage2" Grid.Row="3" Grid.Column="2"/>
+                <TextBox x:Name="Ton2" Grid.Row="3" Grid.Column="4"/>
+                <ComboBox x:Name="Art2" Grid.Row="3" Grid.Column="6"/>
+              </Grid>
+            </StackPanel>
+
+            <StackPanel Spacing="7">
+              <Grid ColumnDefinitions="*,Auto"><TextBlock Classes="titel" Text="Text"/><TextBlock x:Name="Frei" Grid.Column="1" Classes="leise" VerticalAlignment="Center" ToolTip.Tip="Umlaute zählen doppelt. Funkgeräte zeigen oft nur die ersten 40 Zeichen, die Karten im Internet alles."/></Grid>
+              <TextBox x:Name="Inhalt" MaxLength="200" TextWrapping="Wrap" MaxHeight="96" PlaceholderText="zum Beispiel: Bin im Shack"/>
+              <Border Background="{DynamicResource Feld}" CornerRadius="10" Padding="12,9"><StackPanel Spacing="2">
+                <TextBlock x:Name="VorschauKopf" Classes="leise" Text="So steht es auf der Karte"/>
+                <TextBlock x:Name="Vorschau" TextWrapping="Wrap"/>
+              </StackPanel></Border>
+            </StackPanel>
+
+            <StackPanel Spacing="7">
+              <TextBlock Classes="titel" Text="Standort"/>
+              <TextBlock x:Name="Hinweis" Classes="leise" TextWrapping="Wrap"/>
+              <Grid ColumnDefinitions="*,8,*">
+                <TextBox x:Name="Breite" PlaceholderText="Breite"/><TextBox x:Name="Laenge" Grid.Column="2" PlaceholderText="Länge"/>
+              </Grid>
+            </StackPanel>
+
+            <StackPanel Spacing="7">
+              <TextBlock Classes="titel" Text="Senden"/>
+              <Grid ColumnDefinitions="Auto,118,Auto"><TextBlock Text="Alle" VerticalAlignment="Center" Margin="0,0,10,0"/><NumericUpDown x:Name="Minuten" Grid.Column="1" Minimum="5" Maximum="1440" Increment="5" FormatString="0" ToolTip.Tip="Für eine feste Station reichen 20 bis 30 Minuten"/><TextBlock Grid.Column="2" Text="Minuten" VerticalAlignment="Center" Margin="10,0,0,0"/></Grid>
+              <ComboBox x:Name="Server" IsEditable="True" ToolTip.Tip="Du kannst jeden APRS-Server eintragen. Ohne Port wird 14580 genommen."/>
+              <ToggleSwitch x:Name="Autostart" OnContent="Startet automatisch mit dem PC" OffContent="Startet nicht automatisch mit dem PC"/>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" BorderBrush="{DynamicResource Rand}" BorderThickness="0,1,0,0" Padding="14,11,14,12">
+          <StackPanel Spacing="9">
+            <Button x:Name="Speichern" Classes="haupt" HorizontalAlignment="Stretch"/>
+            <Grid ColumnDefinitions="*,8,*"><Button x:Name="Jetzt" HorizontalAlignment="Stretch" Content="Jetzt senden"/><Button x:Name="Aus" Grid.Column="2" HorizontalAlignment="Stretch" Content="Ausschalten"/></Grid>
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+              <TextBlock Classes="leise" Text="Ansehen auf" VerticalAlignment="Center" Margin="0,0,8,0"/>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="14"><Button x:Name="Fi" Classes="link" Content="aprs.fi"/><Button x:Name="Map" Classes="link" Content="APRS-Map DL9LA" ToolTip.Tip="Zeigt Deutschland und die Nachbarländer"/></StackPanel>
+              <Button x:Name="Ueber" Grid.Column="3" Classes="link" Content="Über"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="432,14,14,0" Width="330" Spacing="8">
+      <Border Classes="kasten" Padding="5"><TextBox x:Name="Ort" PlaceholderText="Ort suchen" BorderThickness="0"/></Border>
+      <Border x:Name="TrefferKasten" Classes="kasten" Padding="4" IsVisible="False"><ListBox x:Name="Treffer" Background="Transparent"/></Border>
+    </StackPanel>
+
+    <Border Classes="kasten" CornerRadius="13" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,14,36" ClipToBounds="True"><StackPanel>
+      <Button x:Name="Mehr" Classes="rund" BorderThickness="0" CornerRadius="0"><Viewbox Width="19"><Path Classes="zeichen" Data="M5,12 H19 M12,5 V19"/></Viewbox></Button>
+      <Button x:Name="Weniger" Classes="rund" BorderThickness="0" CornerRadius="0"><Viewbox Width="19"><Path Classes="zeichen" Data="M5,12 H19 M12,12 V12.1"/></Viewbox></Button>
+    </StackPanel></Border>
+    <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="{DynamicResource Kasten}" CornerRadius="6,0,0,0" Padding="7,2"><Button x:Name="Osm" Classes="link" FontSize="11.5" FontWeight="Normal" Content="© OpenStreetMap-Mitwirkende"/></Border>
+    <Border x:Name="KeineKarte" Classes="kasten" IsVisible="False" Padding="16,10" Margin="432,0,14,40" HorizontalAlignment="Center" VerticalAlignment="Bottom"><TextBlock Text="Die Karte lädt gerade nicht. Ist das Internet da?"/></Border>
+
+    <Border x:Name="Decke" Background="#99060b12" IsVisible="False">
+      <Border x:Name="Dialog" Classes="kasten" Padding="20" MaxWidth="520" MaxHeight="620" Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <TextBlock x:Name="DialogTitel" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+          <ScrollViewer Grid.Row="1"><SelectableTextBlock x:Name="DialogText" TextWrapping="Wrap" LineHeight="21"/></ScrollViewer>
+          <StackPanel x:Name="DialogKnoepfe" Grid.Row="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,18,0,0"/>
+        </Grid>
+      </Border>
+    </Border>
+  </Panel>
+</Window>

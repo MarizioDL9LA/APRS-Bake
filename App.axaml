@@ -1,0 +1,61 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="AprsBake.App" Name="APRS-Bake">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="Kasten" Color="#f51a2430"/><SolidColorBrush x:Key="Feld" Color="#202d3c"/><SolidColorBrush x:Key="Rand" Color="#2c3b4e"/>
+          <SolidColorBrush x:Key="Schrift" Color="#e6edf3"/><SolidColorBrush x:Key="Leise" Color="#8fa1b5"/><SolidColorBrush x:Key="Betont" Color="#4ecfc0"/>
+          <SolidColorBrush x:Key="Gut" Color="#79c896"/><SolidColorBrush x:Key="Schlecht" Color="#f0908f"/><SolidColorBrush x:Key="Mittel" Color="#ffb35c"/>
+          <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#202d3c"/><SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#202d3c"/><SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#202d3c"/><SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#202d3c"/><SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#202d3c"/><SolidColorBrush x:Key="TextControlForegroundFocused" Color="#e6edf3"/><SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#e6edf3"/><SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#22c3b0"/><SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#22c3b0"/><SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#22c3b0"/><SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#2c3b4e"/>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Kasten" Color="#f9ffffff"/><SolidColorBrush x:Key="Feld" Color="#f1f5f9"/><SolidColorBrush x:Key="Rand" Color="#cfd9e3"/>
+          <SolidColorBrush x:Key="Schrift" Color="#17212c"/><SolidColorBrush x:Key="Leise" Color="#56677a"/><SolidColorBrush x:Key="Betont" Color="#0b7a6d"/>
+          <SolidColorBrush x:Key="Gut" Color="#157a3b"/><SolidColorBrush x:Key="Schlecht" Color="#b3261e"/><SolidColorBrush x:Key="Mittel" Color="#b45309"/>
+          <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#ffffff"/><SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#ffffff"/><SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#ffffff"/><SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#ffffff"/><SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#ffffff"/><SolidColorBrush x:Key="TextControlForegroundFocused" Color="#17212c"/><SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#17212c"/><SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#22c3b0"/><SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#22c3b0"/><SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#22c3b0"/><SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#cfd9e3"/>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <LinearGradientBrush x:Key="Verlauf" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#178578" Offset="0"/><GradientStop Color="#2a70b0" Offset="1"/></LinearGradientBrush>
+      <CornerRadius x:Key="ControlCornerRadius">10</CornerRadius>
+      <CornerRadius x:Key="OverlayCornerRadius">12</CornerRadius>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark" Accent="#22a596" RegionColor="#121a24"/>
+        <ColorPaletteResources x:Key="Light" Accent="#0d9484" RegionColor="#e9eef3"/>
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="Window"><Setter Property="Foreground" Value="{DynamicResource Schrift}"/><Setter Property="FontSize" Value="14"/></Style>
+    <Style Selector="Border.kasten">
+      <Setter Property="Background" Value="{DynamicResource Kasten}"/><Setter Property="BorderBrush" Value="{DynamicResource Rand}"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="16"/><Setter Property="BoxShadow" Value="0 8 28 0 #55000000"/>
+    </Style>
+    <Style Selector="TextBlock.leise"><Setter Property="Foreground" Value="{DynamicResource Leise}"/><Setter Property="FontSize" Value="12.5"/></Style>
+    <Style Selector="TextBlock.titel"><Setter Property="FontWeight" Value="Bold"/><Setter Property="FontSize" Value="15"/></Style>
+    <Style Selector="TextBox, ComboBox, NumericUpDown">
+      <Setter Property="Background" Value="{DynamicResource Feld}"/><Setter Property="BorderBrush" Value="{DynamicResource Rand}"/><Setter Property="Foreground" Value="{DynamicResource Schrift}"/>
+      <Setter Property="CornerRadius" Value="10"/><Setter Property="MinHeight" Value="36"/>
+    </Style>
+    <Style Selector="TextBox"><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+    <Style Selector="ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch"/></Style>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="19"/><Setter Property="MinHeight" Value="38"/><Setter Property="Padding" Value="16,7"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Background" Value="{DynamicResource Feld}"/><Setter Property="BorderBrush" Value="{DynamicResource Rand}"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Foreground" Value="{DynamicResource Schrift}"/><Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Feld}"/><Setter Property="BorderBrush" Value="#22c3b0"/><Setter Property="Foreground" Value="{DynamicResource Schrift}"/></Style>
+    <Style Selector="Button:disabled"><Setter Property="Opacity" Value=".45"/></Style>
+    <Style Selector="Button:disabled /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Feld}"/><Setter Property="Foreground" Value="{DynamicResource Schrift}"/></Style>
+    <Style Selector="Button.haupt"><Setter Property="Background" Value="{DynamicResource Verlauf}"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderThickness" Value="0"/></Style>
+    <Style Selector="Button.haupt /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Verlauf}"/><Setter Property="Foreground" Value="White"/></Style>
+    <Style Selector="Button.haupt:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Verlauf}"/><Setter Property="Foreground" Value="White"/><Setter Property="Opacity" Value=".88"/></Style>
+    <Style Selector="Button.rund"><Setter Property="Width" Value="38"/><Setter Property="Height" Value="38"/><Setter Property="Padding" Value="0"/><Setter Property="CornerRadius" Value="12"/></Style>
+    <Style Selector="Button.link">
+      <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="0"/><Setter Property="MinHeight" Value="0"/><Setter Property="Foreground" Value="{DynamicResource Betont}"/>
+    </Style>
+    <Style Selector="Button.link:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource Betont}"/><Setter Property="Opacity" Value=".75"/></Style>
+    <Style Selector="Path.zeichen"><Setter Property="Stroke" Value="{Binding $parent[Button].Foreground}"/><Setter Property="StrokeThickness" Value="2"/><Setter Property="StrokeLineCap" Value="Round"/><Setter Property="StrokeJoin" Value="Round"/><Setter Property="Width" Value="24"/><Setter Property="Height" Value="24"/></Style>
+  </Application.Styles>
+</Application>
