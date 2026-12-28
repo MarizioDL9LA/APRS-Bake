@@ -12,7 +12,9 @@ namespace AprsBake
 {
     static class Programm
     {
-        public const string Version = "2.2";
+        public const string Version = "2.1";
+        /// <summary>Ändert sich mit jeder Änderung am Quelltext, so ersetzt eine neue Datei die laufende auch bei gleicher Versionsnummer</summary>
+        static readonly string Stand = Version + " " + typeof(Programm).Assembly.ManifestModule.ModuleVersionId;
         public static readonly string Ordner = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create), "APRS-Bake");
         static readonly string Hier = Environment.ProcessPath;
         static readonly string Ziel = Path.Combine(Ordner, OperatingSystem.IsWindows() ? "APRS-Bake.exe" : "APRS-Bake");
@@ -28,11 +30,11 @@ namespace AprsBake
             if (!Sperren(Still ? 0 : 1500))                 // läuft schon
             {
                 if (Still) return 0;
-                if (!Paket || LaufendeFassung() == Version) { Rufe("zeigen"); return 0; }
+                if (!Paket || LaufendeFassung() == Stand) { Rufe("zeigen"); return 0; }
                 Rufe("beenden");                            // eine andere Fassung läuft noch: ablösen
                 if (!Sperren(15000)) return 0;
             }
-            File.WriteAllText(Path.Combine(Ordner, "fassung"), Version);
+            File.WriteAllText(Path.Combine(Ordner, "fassung"), Stand);
             Abholen("zeigen"); Abholen("beenden");
             return AppBuilder.Configure<App>().UsePlatformDetect().WithInterFont().StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
         }

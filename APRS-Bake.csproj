@@ -4,7 +4,7 @@
     <OutputType>WinExe</OutputType>
     <AssemblyName>APRS-Bake</AssemblyName>
     <RootNamespace>AprsBake</RootNamespace>
-    <Version>2.2.0</Version>
+    <Version>2.1.0</Version>
     <Product>APRS-Bake</Product>
     <Company>APRS-Bake</Company>
     <ApplicationIcon>bake.ico</ApplicationIcon>

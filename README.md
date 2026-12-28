@@ -14,18 +14,18 @@ Kleines Programm für Windows, macOS und Linux, das deine Station als Bake ins A
 
 ## Welche Datei brauche ich?
 
-Alle Dateien liegen unter [Releases](../../releases/latest). Du brauchst nur eine davon. „2.2“ steht hier für die Version, bei neueren Fassungen ist die Zahl höher.
+Alle Dateien liegen unter [Releases](../../releases/latest). Du brauchst nur eine davon. „2.1“ steht hier für die Version, bei neueren Fassungen ist die Zahl höher.
 
 | Dein Computer | Datei |
 |---|---|
-| Windows 10 oder 11 (64 Bit) | `APRS-Bake-2.2-Windows-10-11.zip` |
-| Windows 7 (mit Service Pack 1) oder 8.1, auch 32 Bit | `APRS-Bake-2.2-Windows-7-8.zip` |
-| Mac mit Apple-Chip (M1 oder neuer) | `APRS-Bake-2.2-macOS-Apple-Chip.zip` |
-| Mac mit Intel-Prozessor | `APRS-Bake-2.2-macOS-Intel.zip` |
-| Linux: Debian, Ubuntu, Mint | `APRS-Bake-2.2-Linux-AMD64.deb` |
-| Linux: Fedora, openSUSE | `APRS-Bake-2.2-Linux-AMD64.rpm` |
-| Raspberry Pi OS, 64 Bit | `APRS-Bake-2.2-Linux-ARM64.deb` |
-| Raspberry Pi OS, 32 Bit (Pi 2 oder neuer) | `APRS-Bake-2.2-Linux-ARM32.deb` |
+| Windows 10 oder 11 (64 Bit) | `APRS-Bake-2.1-Windows-10-11.zip` |
+| Windows 7 (mit Service Pack 1) oder 8.1, auch 32 Bit | `APRS-Bake-2.1-Windows-7-8.zip` |
+| Mac mit Apple-Chip (M1 oder neuer) | `APRS-Bake-2.1-macOS-Apple-Chip.zip` |
+| Mac mit Intel-Prozessor | `APRS-Bake-2.1-macOS-Intel.zip` |
+| Linux: Debian, Ubuntu, Mint | `APRS-Bake-2.1-Linux-AMD64.deb` |
+| Linux: Fedora, openSUSE | `APRS-Bake-2.1-Linux-AMD64.rpm` |
+| Raspberry Pi OS, 64 Bit | `APRS-Bake-2.1-Linux-ARM64.deb` |
+| Raspberry Pi OS, 32 Bit (Pi 2 oder neuer) | `APRS-Bake-2.1-Linux-ARM32.deb` |
 | Anderes Linux | `.tar.gz` mit AMD64 (normaler PC), ARM64 oder ARM32 |
 
 Welchen Mac du hast, steht im Apfel-Menü unter „Über diesen Mac“. Beim Raspberry Pi zeigt der Befehl `dpkg --print-architecture` entweder `arm64` (64 Bit) oder `armhf` (32 Bit).
@@ -54,8 +54,8 @@ Es braucht macOS 14 oder neuer. Mit macOS 12 und 13 kann es gehen, zugesichert i
 
 ### Linux
 
-- **.deb** (Beispiel): `sudo apt install ./APRS-Bake-2.2-Linux-AMD64.deb`
-- **.rpm** unter Fedora: `sudo dnf install ./APRS-Bake-2.2-Linux-AMD64.rpm`, unter openSUSE: `sudo zypper install --allow-unsigned-rpm ./APRS-Bake-2.2-Linux-AMD64.rpm`
+- **.deb** (Beispiel): `sudo apt install ./APRS-Bake-2.1-Linux-AMD64.deb`
+- **.rpm** unter Fedora: `sudo dnf install ./APRS-Bake-2.1-Linux-AMD64.rpm`, unter openSUSE: `sudo zypper install --allow-unsigned-rpm ./APRS-Bake-2.1-Linux-AMD64.rpm`
 - **.tar.gz**: entpacken und `APRS-Bake` öffnen. Das Programm kopiert sich an seinen festen Platz, der entpackte Ordner kann danach weg.
 
 Danach steht APRS-Bake im Startmenü. Es braucht eine grafische Oberfläche und ein halbwegs aktuelles System, etwa Debian 12 oder Ubuntu 22.04 und neuer.
@@ -78,11 +78,11 @@ Unter Windows ist der Ordner `AppData` normalerweise versteckt. Kopiere einfach 
 ## Was getestet ist
 
 - **Windows 10/11:** im täglichen Betrieb.
-- **Mac mit Apple-Chip:** noch nicht ausprobiert.
-- **Mac mit Intel:** gebaut, aber noch auf keinem echten Gerät ausprobiert.
-- **Linux AMD64:** .deb und .tar.gz ausprobiert, .rpm gebaut, aber noch nicht installiert.
-- **Linux ARM64:** nur in einer Nachbildung ausprobiert, **ARM32** noch gar nicht.
-- **Windows 7 und 8.1:** Programm in einer Nachbildung (Mono) ausprobiert, noch nicht auf einem echten Windows 7 oder 8.1.
+- **Mac mit Apple-Chip:** ausprobiert, läuft.
+- **Linux AMD64:** .deb und .tar.gz ausprobiert, laufen. **.rpm: ungetestet.**
+- **Mac mit Intel: ungetestet.**
+- **Windows 7 und 8.1: ungetestet** auf einem echten Gerät, das Programm lief nur in einer Nachbildung.
+- **Linux ARM64: ungetestet** auf einem echten Gerät, lief nur in einer Nachbildung. **ARM32: ungetestet.**
 
 Läuft es bei dir, oder läuft es nicht? Eine kurze Meldung unter [Issues](../../issues) hilft allen weiter.
 

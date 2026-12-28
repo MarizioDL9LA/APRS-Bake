@@ -11,7 +11,7 @@ namespace AprsBake
 {
     static class Programm
     {
-        public const string Version = "2.2";
+        public const string Version = "2.1";
         static readonly string Ordner = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "APRS-Bake");
         static readonly string Ziel = Path.Combine(Ordner, "APRS-Bake.exe");
         static readonly string Hier = Assembly.GetExecutingAssembly().Location;

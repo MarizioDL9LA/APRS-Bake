@@ -127,7 +127,7 @@ namespace AprsBake
             try
             {
                 c.SendTimeout = 15000;
-                Schreiben(c, "user " + s.Ruf + " pass " + Einstellungen.Passcode(s.Ruf) + " vers APRS-Bake " + Programm.Version);
+                Schreiben(c, "user " + s.Ruf + " pass " + Einstellungen.Passcode(s.Ruf) + " vers DL9LA-APRS-Bake " + Programm.Version);
                 var bis = DateTime.UtcNow.AddSeconds(20);
                 string puffer = "", zuletzt = "";
                 var b = new byte[8192];
