@@ -24,7 +24,8 @@ Alle Dateien liegen unter [Releases](../../releases/latest). Du brauchst nur ein
 | Mac mit Intel-Prozessor | `APRS-Bake-2.1-macOS-Intel.zip` |
 | Linux: Debian, Ubuntu, Mint | `APRS-Bake-2.1-Linux-AMD64.deb` |
 | Linux: Fedora, openSUSE | `APRS-Bake-2.1-Linux-AMD64.rpm` |
-| Ubuntu auf ARM und Raspberry Pi OS, 64 Bit | `APRS-Bake-2.1-Linux-ARM64.deb` |
+| Ubuntu auf ARM (auch als virtuelle Maschine auf einem Mac mit Apple-Chip) | `APRS-Bake-2.1-Linux-ARM64.deb` |
+| Raspberry Pi OS, 64 Bit | `APRS-Bake-2.1-Linux-ARM64.deb` |
 | Raspberry Pi OS, 32 Bit (Pi 2 oder neuer) | `APRS-Bake-2.1-Linux-ARM32.deb` |
 | Anderes Linux | `.tar.gz` mit AMD64 (normaler PC), ARM64 oder ARM32 |
 
@@ -80,7 +81,7 @@ Unter Windows ist der Ordner `AppData` normalerweise versteckt. Kopiere einfach 
 - **Windows 10/11:** im täglichen Betrieb.
 - **Mac mit Apple-Chip:** ausprobiert, läuft.
 - **Linux AMD64:** .deb und .tar.gz ausprobiert, laufen. **.rpm: ungetestet.**
-- **Linux ARM64:** .deb unter Ubuntu ausprobiert, läuft.
+- **Linux ARM64:** .deb unter Ubuntu in einer virtuellen Maschine auf dem Mac ausprobiert, läuft. **Auf dem Raspberry Pi: ungetestet.**
 - **Mac mit Intel: ungetestet.**
 - **Windows 7 und 8.1: ungetestet** auf einem echten Gerät, das Programm lief nur in einer Nachbildung.
 - **Linux ARM32** sowie .rpm und .tar.gz für ARM64: **ungetestet.**
