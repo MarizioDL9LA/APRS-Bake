@@ -24,7 +24,7 @@ Alle Dateien liegen unter [Releases](../../releases/latest). Du brauchst nur ein
 | Mac mit Intel-Prozessor | `APRS-Bake-2.1-macOS-Intel.zip` |
 | Linux: Debian, Ubuntu, Mint | `APRS-Bake-2.1-Linux-AMD64.deb` |
 | Linux: Fedora, openSUSE | `APRS-Bake-2.1-Linux-AMD64.rpm` |
-| Raspberry Pi OS, 64 Bit | `APRS-Bake-2.1-Linux-ARM64.deb` |
+| Ubuntu auf ARM und Raspberry Pi OS, 64 Bit | `APRS-Bake-2.1-Linux-ARM64.deb` |
 | Raspberry Pi OS, 32 Bit (Pi 2 oder neuer) | `APRS-Bake-2.1-Linux-ARM32.deb` |
 | Anderes Linux | `.tar.gz` mit AMD64 (normaler PC), ARM64 oder ARM32 |
 
@@ -48,7 +48,7 @@ Die Fassung für **Windows 7 und 8.1** braucht das kostenlose [.NET Framework 4.
 1. ZIP-Datei herunterladen und mit Doppelklick entpacken.
 2. `APRS-Bake` in den Ordner „Programme“ ziehen. Das ist wichtig, sonst funktioniert der Autostart nicht.
 3. Programm öffnen. macOS blockiert es beim ersten Mal, weil es nicht bei Apple angemeldet ist. Auf „Fertig“ klicken, nicht auf „In den Papierkorb legen“.
-4. „Systemeinstellungen“, dann „Datenschutz & Sicherheit“ öffnen, ganz nach unten gehen und bei APRS-Bake auf „Dennoch öffnen“ klicken. Das ist nur einmal nötig.
+4. „Systemeinstellungen“, dann „Datenschutz & Sicherheit“ öffnen, ganz nach unten gehen und bei APRS-Bake auf „Dennoch öffnen“ klicken und mit dem Mac-Passwort oder Touch ID bestätigen. Das ist nur beim ersten Mal nötig.
 
 Es braucht macOS 14 oder neuer. Mit macOS 12 und 13 kann es gehen, zugesichert ist es nicht.
 
@@ -80,9 +80,10 @@ Unter Windows ist der Ordner `AppData` normalerweise versteckt. Kopiere einfach 
 - **Windows 10/11:** im täglichen Betrieb.
 - **Mac mit Apple-Chip:** ausprobiert, läuft.
 - **Linux AMD64:** .deb und .tar.gz ausprobiert, laufen. **.rpm: ungetestet.**
+- **Linux ARM64:** .deb unter Ubuntu ausprobiert, läuft.
 - **Mac mit Intel: ungetestet.**
 - **Windows 7 und 8.1: ungetestet** auf einem echten Gerät, das Programm lief nur in einer Nachbildung.
-- **Linux ARM64: ungetestet** auf einem echten Gerät, lief nur in einer Nachbildung. **ARM32: ungetestet.**
+- **Linux ARM32** sowie .rpm und .tar.gz für ARM64: **ungetestet.**
 
 Läuft es bei dir, oder läuft es nicht? Eine kurze Meldung unter [Issues](../../issues) hilft allen weiter.
 
