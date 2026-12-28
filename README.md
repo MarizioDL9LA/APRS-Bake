@@ -26,7 +26,14 @@ Das ist egal, sie darf im Download-Ordner liegen. Beim ersten Öffnen kopiert si
 - **Mit Windows starten:** unten im Fenster den Schalter „automatisch mit dem PC“ einschalten.
 - **Fenster schließen:** Das Programm läuft unten rechts bei der Uhr weiter. Mit der rechten Maustaste beendest du es.
 - **Neue Version:** herunterladen und öffnen wie beim ersten Mal. Sie ersetzt die alte, deine Einstellungen bleiben.
-- **Entfernen:** Autostart ausschalten, Programm beenden, dann die Ordner `%LOCALAPPDATA%\APRS-Bake` (Programm) und `%APPDATA%\APRS-Bake` (Einstellungen) und die Verknüpfungen löschen.
+- **Entfernen:** Autostart ausschalten, Programm beenden, dann die beiden Ordner unten und die Verknüpfungen löschen.
+
+| Was | Wo es liegt (Beispiel für den Benutzer „Max“) | Kurzform für die Adresszeile im Explorer |
+|---|---|---|
+| Programm und Kartenbilder | `C:\Users\Max\AppData\Local\APRS-Bake` | `%LOCALAPPDATA%\APRS-Bake` |
+| Einstellungen und Protokoll | `C:\Users\Max\AppData\Roaming\APRS-Bake` | `%APPDATA%\APRS-Bake` |
+
+Der Ordner `AppData` ist in Windows normalerweise versteckt. Am einfachsten kopierst du die Kurzform oben in die Adresszeile des Explorers und drückst Enter.
 
 Es braucht Windows 10 oder 11 (64 Bit) und keine weitere Installation.
 
