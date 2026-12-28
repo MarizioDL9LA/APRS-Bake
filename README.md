@@ -14,11 +14,21 @@ Kleines Programm für Windows, das deine Station als Bake ins APRS-Netz (APRS-IS
 
 ## Benutzen
 
-1. Unter [Releases](../../releases/latest) die ZIP-Datei herunterladen, entpacken und `APRS-Bake.exe` öffnen. Windows warnt bei unbekannten Programmen: „Weitere Informationen“, dann „Trotzdem ausführen“.
-2. Rufzeichen eintragen, Ort suchen und den Standort auf der Karte anklicken.
-3. „Speichern und einschalten“ drücken.
+1. Unter [Releases](../../releases/latest) die ZIP-Datei herunterladen und entpacken (Rechtsklick, „Alle extrahieren“).
+2. `APRS-Bake.exe` mit Doppelklick öffnen. Windows warnt bei unbekannten Programmen: „Weitere Informationen“, dann „Trotzdem ausführen“.
+3. Rufzeichen eintragen, Ort suchen und den Standort auf der Karte anklicken.
+4. „Speichern und einschalten“ drücken.
 
-Das Programm legt sich nach `%LOCALAPPDATA%\APRS-Bake`, die Einstellungen liegen in `%APPDATA%\APRS-Bake`. Es braucht Windows 10 oder 11 und keine weitere Installation. Wie man es wieder entfernt, steht im Programm unter „Über“.
+### Wohin mit der Datei?
+
+Das ist egal, sie darf im Download-Ordner liegen. Beim ersten Öffnen kopiert sich das Programm selbst an seinen festen Platz und legt eine Verknüpfung auf dem Desktop und im Startmenü an. **Die ZIP-Datei und den entpackten Ordner kannst du danach löschen.** Öffne das Programm ab dann über die Verknüpfung.
+
+- **Mit Windows starten:** unten im Fenster den Schalter „automatisch mit dem PC“ einschalten.
+- **Fenster schließen:** Das Programm läuft unten rechts bei der Uhr weiter. Mit der rechten Maustaste beendest du es.
+- **Neue Version:** herunterladen und öffnen wie beim ersten Mal. Sie ersetzt die alte, deine Einstellungen bleiben.
+- **Entfernen:** Autostart ausschalten, Programm beenden, dann die Ordner `%LOCALAPPDATA%\APRS-Bake` (Programm) und `%APPDATA%\APRS-Bake` (Einstellungen) und die Verknüpfungen löschen.
+
+Es braucht Windows 10 oder 11 (64 Bit) und keine weitere Installation.
 
 **Nur für Funkamateure mit eigenem Rufzeichen.** Rufzeichen, Standort und Text sind öffentlich sichtbar.
 
