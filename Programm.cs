@@ -12,7 +12,7 @@ namespace AprsBake
 {
     static class Programm
     {
-        public const string Version = "2.1";
+        public const string Version = "2.2";
         public static readonly string Ordner = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create), "APRS-Bake");
         static readonly string Hier = Environment.ProcessPath;
         static readonly string Ziel = Path.Combine(Ordner, OperatingSystem.IsWindows() ? "APRS-Bake.exe" : "APRS-Bake");
@@ -24,11 +24,25 @@ namespace AprsBake
         {
             Still = Array.IndexOf(args, "--still") >= 0;
             Directory.CreateDirectory(Ordner);
-            // Unter macOS ist das Programm ein .app im Ordner "Programme" und bleibt, wo es ist
-            if (!OperatingSystem.IsMacOS() && !Gleich(Hier, Ziel) && Path.GetFileNameWithoutExtension(Hier) != "dotnet" && Einrichten()) return 0;
-            if (!Sperren(Still ? 0 : 1500)) { if (!Still) Rufe("zeigen"); return 0; }      // läuft schon
+            if (!Paket && !Gleich(Hier, Ziel) && Path.GetFileNameWithoutExtension(Hier) != "dotnet" && Einrichten()) return 0;
+            if (!Sperren(Still ? 0 : 1500))                 // läuft schon
+            {
+                if (Still) return 0;
+                if (!Paket || LaufendeFassung() == Version) { Rufe("zeigen"); return 0; }
+                Rufe("beenden");                            // eine andere Fassung läuft noch: ablösen
+                if (!Sperren(15000)) return 0;
+            }
+            File.WriteAllText(Path.Combine(Ordner, "fassung"), Version);
             Abholen("zeigen"); Abholen("beenden");
             return AppBuilder.Configure<App>().UsePlatformDetect().WithInterFont().StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
+        }
+
+        /// <summary>Als macOS-Programm oder aus einem Linux-Paket: bleibt, wo es ist, und kopiert sich nirgendwohin</summary>
+        static bool Paket { get { return OperatingSystem.IsMacOS() || OperatingSystem.IsLinux() && (Hier.StartsWith("/usr/") || Hier.StartsWith("/opt/")); } }
+
+        static string LaufendeFassung()
+        {
+            try { return File.ReadAllText(Path.Combine(Ordner, "fassung")); } catch (IOException) { return ""; }
         }
 
         static bool Gleich(string a, string b) { return string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase); }
@@ -53,7 +67,14 @@ namespace AprsBake
                     Verknuepfung(Environment.SpecialFolder.Programs);
                     Verknuepfung(Environment.SpecialFolder.DesktopDirectory);
                 }
-                else StarterDatei(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "applications"), "");
+                else
+                {
+                    string daten = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), bild = Path.Combine(daten, "icons", "hicolor", "256x256", "apps");
+                    Directory.CreateDirectory(bild);
+                    using (var von = Assembly.GetExecutingAssembly().GetManifestResourceStream("bake.png"))
+                    using (var nach = File.Create(Path.Combine(bild, "aprs-bake.png"))) von.CopyTo(nach);
+                    StarterDatei(Path.Combine(daten, "applications"), Ziel, "");
+                }
                 Process.Start(new ProcessStartInfo(Ziel) { UseShellExecute = false, WorkingDirectory = Ordner });
                 return true;
             }
@@ -74,12 +95,11 @@ namespace AprsBake
             catch (Exception) { }                           // ohne Verknüpfung geht es auch
         }
 
-        static void StarterDatei(string ordner, string zusatz)
+        static void StarterDatei(string ordner, string programm, string zusatz)
         {
             Directory.CreateDirectory(ordner);
-            File.WriteAllText(Path.Combine(ordner, "aprs-bake.desktop"), "[Desktop Entry]\nType=Application\nName=APRS-Bake\nExec=\"" + Fest() + "\"" + zusatz + "\nCategories=HamRadio;Network;\n");
+            File.WriteAllText(Path.Combine(ordner, "aprs-bake.desktop"), "[Desktop Entry]\nType=Application\nName=APRS-Bake\nComment=Sendet eine APRS-Bake, solange der PC läuft\nExec=\"" + programm + "\"" + zusatz + "\nIcon=aprs-bake\nCategories=Network;HamRadio;\n");
         }
-        static string Fest() { return File.Exists(Ziel) ? Ziel : Hier; }
 
         // -- nur einmal gleichzeitig: eine offene Datei als Sperre, Zurufe an das laufende Programm als kleine Dateien
         static bool Sperren(int warten)
@@ -123,6 +143,7 @@ namespace AprsBake
                 if (OperatingSystem.IsMacOS())
                 {
                     if (!value) { File.Delete(MacStart); return; }
+                    if (Hier.Contains("/AppTranslocation/") || Hier.Contains("/Downloads/")) throw new IOException("Zieh APRS-Bake zuerst in den Ordner „Programme“ und öffne es von dort. Sonst findet der Mac es beim nächsten Start nicht mehr.");
                     Directory.CreateDirectory(Path.GetDirectoryName(MacStart));
                     File.WriteAllText(MacStart, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\"><dict><key>Label</key><string>aprs-bake</string><key>ProgramArguments</key><array><string>"
                         + System.Security.SecurityElement.Escape(Hier) + "</string><string>--still</string></array><key>RunAtLoad</key><true/></dict></plist>\n");
@@ -130,7 +151,7 @@ namespace AprsBake
                 }
                 if (!OperatingSystem.IsWindows())
                 {
-                    if (value) StarterDatei(LinuxStart, " --still"); else File.Delete(Path.Combine(LinuxStart, "aprs-bake.desktop"));
+                    if (value) StarterDatei(LinuxStart, Hier, " --still"); else File.Delete(Path.Combine(LinuxStart, "aprs-bake.desktop"));
                     return;
                 }
                 using (var k = Registry.CurrentUser.CreateSubKey(Schluessel + "Run"))

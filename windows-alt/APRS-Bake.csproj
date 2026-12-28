@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>APRS-Bake</AssemblyName>
+    <RootNamespace>AprsBake</RootNamespace>
+    <!-- läuft mit 32 und 64 Bit -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>latest</LangVersion>
+    <Version>2.2.0</Version>
+    <AssemblyTitle>APRS-Bake</AssemblyTitle>
+    <Product>APRS-Bake</Product>
+    <Company>APRS-Bake</Company>
+    <Copyright></Copyright>
+    <ApplicationIcon>../bake.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/,$(MSBuildProjectDirectory)/..=/</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Compile Include="../Einstellungen.cs;../Sender.cs" />
+    <EmbeddedResource Include="../orte.gz" LogicalName="orte.gz" />
+  </ItemGroup>
+</Project>

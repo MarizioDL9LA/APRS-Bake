@@ -4,7 +4,7 @@
     <OutputType>WinExe</OutputType>
     <AssemblyName>APRS-Bake</AssemblyName>
     <RootNamespace>AprsBake</RootNamespace>
-    <Version>2.1.0</Version>
+    <Version>2.2.0</Version>
     <Product>APRS-Bake</Product>
     <Company>APRS-Bake</Company>
     <ApplicationIcon>bake.ico</ApplicationIcon>
@@ -17,15 +17,18 @@
     <PathMap>$(MSBuildProjectDirectory)=/</PathMap>
     <SelfContained Condition="'$(RuntimeIdentifier)' != ''">true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
-    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <!-- unter macOS liegen die Bibliotheken im .app daneben und werden mit signiert -->
+    <IncludeNativeLibrariesForSelfExtract Condition="!$(RuntimeIdentifier.StartsWith('osx'))">true</IncludeNativeLibrariesForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="windows-alt/**" />
     <PackageReference Include="Avalonia" Version="12.2.2" />
     <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
     <EmbeddedResource Include="orte.gz" LogicalName="orte.gz" />
+    <EmbeddedResource Include="bake.png" LogicalName="bake.png" />
     <AvaloniaResource Include="bake.ico" />
   </ItemGroup>
 </Project>

@@ -71,7 +71,11 @@ namespace AprsBake
             Directory.CreateDirectory(Ordner);
             string neu = Datei + ".neu";
             File.WriteAllText(neu, Zeilen(), new UTF8Encoding(false));
+#if NETFRAMEWORK
+            if (File.Exists(Datei)) File.Replace(neu, Datei, null); else File.Move(neu, Datei);
+#else
             File.Move(neu, Datei, true);
+#endif
         }
 
         public static bool Zahl(string s, out double v)

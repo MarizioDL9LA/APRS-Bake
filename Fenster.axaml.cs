@@ -315,7 +315,7 @@ namespace AprsBake
             return Frage("APRS-Bake " + Programm.Version + " by DL9LA",
                 "Sendet deine Position über das Internet ins APRS-Netz (APRS-IS), solange der PC läuft. Nur für Funkamateure mit eigenem Rufzeichen.\n\n"
                 + "Karte: © OpenStreetMap-Mitwirkende (ODbL)\nOrtsnamen: GeoNames (CC BY 4.0), teils eingedeutscht\nOberfläche: Avalonia (MIT), Schrift Inter (OFL)\n\n"
-                + "Entfernen: Autostart ausschalten, das Programm bei der Uhr beenden und diese Ordner löschen:\n" + Einstellungen.Ordner + "\n" + Programm.Ordner, "Schließen");
+                + "Entfernen: Autostart ausschalten, das Programm beenden und diese Ordner löschen:\n" + Einstellungen.Ordner + "\n" + Programm.Ordner, "Schließen");
         }
 
         // -- Schließen: läuft bei der Uhr weiter
@@ -327,7 +327,9 @@ namespace AprsBake
             if (!await Fragen()) return;
             if (!stand.Gesagt)
             {
-                await Frage("Die Bake läuft weiter", "Das Fenster geht zu, das Programm bleibt unten rechts bei der Uhr. Dort öffnest du es wieder, und mit der rechten Maustaste kannst du es beenden.", "Alles klar");
+                await Frage("Die Bake läuft weiter", OperatingSystem.IsMacOS() ? "Das Fenster geht zu, das Programm bleibt oben in der Menüleiste. Dort öffnest du es wieder oder beendest es."
+                    : OperatingSystem.IsWindows() ? "Das Fenster geht zu, das Programm bleibt unten rechts bei der Uhr. Dort öffnest du es wieder, und mit der rechten Maustaste kannst du es beenden."
+                    : "Das Fenster geht zu, das Programm bleibt bei der Uhr. Siehst du dort kein Symbol, öffne APRS-Bake einfach noch einmal, dann kommt das Fenster wieder.", "Alles klar");
                 stand.Gesagt = true;
                 await Schreiben();
             }
